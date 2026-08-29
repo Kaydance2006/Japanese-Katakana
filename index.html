@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>にほんご冒険 — Japanese Adventure</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="app-header">
+    <div class="header-inner">
+      <span class="app-title">にほんご冒険 <span class="app-title-sub">Japanese Adventure</span></span>
+      <span class="header-stars">⭐ <span id="menu-total-stars">0</span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="screen-menu" class="screen active">
+      <p class="menu-tagline">Pick a game to play and learn Japanese! 🎌</p>
+      <div class="menu-grid">
+        <button class="game-card" data-game="hiragana" style="--card-color:#ff8fab">
+          <span class="game-card-emoji">🌸</span>
+          <span class="game-card-title">Hiragana</span>
+          <span class="game-card-stars">⭐ 0</span>
+        </button>
+        <button class="game-card" data-game="katakana" style="--card-color:#4d96ff">
+          <span class="game-card-emoji">⭐</span>
+          <span class="game-card-title">Katakana</span>
+          <span class="game-card-stars">⭐ 0</span>
+        </button>
+        <button class="game-card" data-game="numbers" style="--card-color:#6bcb77">
+          <span class="game-card-emoji">🔢</span>
+          <span class="game-card-title">Numbers 1-100</span>
+          <span class="game-card-stars">⭐ 0</span>
+        </button>
+        <button class="game-card" data-game="time" style="--card-color:#ffd93d">
+          <span class="game-card-emoji">⏰</span>
+          <span class="game-card-title">Tell Time</span>
+          <span class="game-card-stars">⭐ 0</span>
+        </button>
+      </div>
+      <p class="menu-hint">🔊 Turn your sound on to hear real Japanese pronunciation!</p>
+    </section>
+
+    <section id="screen-submenu" class="screen">
+      <div class="submenu-card">
+        <span class="submenu-emoji" id="submenu-emoji">🌸</span>
+        <h2 id="submenu-title">Hiragana</h2>
+        <p id="submenu-stats" class="submenu-stats"></p>
+        <div class="submenu-buttons">
+          <button id="submenu-learn-btn" class="big-btn learn-color">📖 Learn</button>
+          <button id="submenu-quiz-btn" class="big-btn quiz-color">🎮 Play Quiz</button>
+        </div>
+        <button id="submenu-back-btn" class="text-btn">← Back to Menu</button>
+      </div>
+    </section>
+
+    <section id="screen-learn" class="screen">
+      <div class="screen-top-bar">
+        <button id="learn-back-btn" class="text-btn">← Back</button>
+        <h2 id="learn-title"></h2>
+      </div>
+      <p class="menu-hint">Tap any card to hear it! 🔊</p>
+      <div id="learn-grid" class="learn-grid"></div>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+      <div class="screen-top-bar">
+        <button id="quiz-back-btn" class="text-btn">← Quit</button>
+        <h2 id="quiz-title"></h2>
+      </div>
+      <div class="quiz-progress-track">
+        <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+      </div>
+      <p id="quiz-progress-label" class="quiz-progress-label"></p>
+
+      <div class="quiz-prompt-area">
+        <div id="quiz-prompt" class="quiz-prompt"></div>
+        <button id="quiz-replay-btn" class="replay-btn hidden">🔊 Listen Again</button>
+      </div>
+
+      <div id="quiz-choices" class="quiz-choices"></div>
+
+      <p id="quiz-feedback" class="quiz-feedback"></p>
+      <button id="quiz-next-btn" class="big-btn next-color hidden">Next ➜</button>
+    </section>
+
+    <section id="screen-results" class="screen">
+      <div class="results-card">
+        <h2 id="results-title">🎉 Round Complete!</h2>
+        <p id="results-score" class="results-score"></p>
+        <p id="results-stars" class="results-stars"></p>
+        <p id="results-total-stars" class="submenu-stats"></p>
+        <div class="submenu-buttons">
+          <button id="results-play-again-btn" class="big-btn quiz-color">🔁 Play Again</button>
+          <button id="results-menu-btn" class="big-btn learn-color">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/data/kana-data.js"></script>
+<script src="js/data/numbers-data.js"></script>
+<script src="js/data/time-data.js"></script>
+
+<script src="js/core/speech.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/shuffle-bag.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/quiz-engine.js"></script>
+
+<script src="js/games/kana-shared.js"></script>
+<script src="js/games/hiragana.js"></script>
+<script src="js/games/katakana.js"></script>
+<script src="js/games/numbers.js"></script>
+<script src="js/games/time.js"></script>
+
+<script src="js/main.js"></script>
+</body>
+</html>
